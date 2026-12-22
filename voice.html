@@ -126,9 +126,15 @@ function drawWave(){
 $('start').onclick = async ()=>{
   if(!$('consent').checked){ alert('لازم توافق على الإقرار الأول.'); return; }
   if(!PROMPTS.length){ alert('قائمة الجُمل مش محمّلة.'); return; }
-  ctx = new (window.AudioContext||window.webkitAudioContext)({sampleRate:16000});
-  const devId = $('mic').value;
-  stream = await navigator.mediaDevices.getUserMedia({audio: devId?{deviceId:{exact:devId}}:true});
+  try {
+    ctx = new (window.AudioContext||window.webkitAudioContext)({sampleRate:16000});
+    const devId = $('mic').value;
+    stream = await navigator.mediaDevices.getUserMedia({audio: devId?{deviceId:{exact:devId}}:true});
+  } catch (err) {
+    alert('مش قادر أوصل للميكروفون. لازم تسمح للمتصفح باستخدام الميكروفون، وتفتح الصفحة على https أو من الملف مباشرة. جرّب تاني بعد ما تسمح.');
+    return;
+  }
+  if (!stream) { alert('مفيش ميكروفون متاح.'); return; }
   srcNode = ctx.createMediaStreamSource(stream);
   analyser = ctx.createAnalyser(); analyser.fftSize = 1024; srcNode.connect(analyser);
   $('setup').hidden = true; $('studio').hidden = false;
