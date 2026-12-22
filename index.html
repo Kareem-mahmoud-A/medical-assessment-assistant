@@ -99,6 +99,7 @@ input.from-photo{border-color:#b8860b;box-shadow:0 0 0 2px rgba(184,134,11,.25)}
       <button data-page="assess" class="on">تقييم شامل</button>
       <button data-page="imaging">الأشعة والصور</button>
       <button data-page="labs">التحاليل</button>
+      <button data-page="skin">الجلد</button>
       <button data-page="board">لوحة الحالات</button>
       <button data-page="coverage">التغطية</button>
       <button data-page="eval">التقييم</button>
@@ -207,6 +208,19 @@ input.from-photo{border-color:#b8860b;box-shadow:0 0 0 2px rgba(184,134,11,.25)}
   </section>
 
   <!-- ===================== dashboard ===================== -->
+
+  <section class="page" id="page-skin">
+    <div class="card">
+      <h2>تحليل صورة جلد</h2>
+      <p class="note">ارفع صورة قريبة وواضحة للجلد (صورة درماتوسكوب أو تصوير قريب). التحليل يعمل جوه المتصفح بالكامل، والصورة لا تُرسل لأي جهة. أول مرة تفتح فيها القسم بيتم تحميل نموذج بحجم ١١ ميجابايت مرة واحدة.</p>
+      <label class="f">الصورة<input id="skin-file" type="file" accept="image/*"></label>
+      <div class="btns"><button id="skin-run">حلّل الصورة</button></div>
+      <p class="note" id="skin-status"></p>
+      <div id="skin-out" hidden></div>
+      <p class="note" id="skin-warn">هذه احتمالات مقترحة لمساعدة الطبيب، وليست تشخيصًا. أي بقعة جديدة أو متغيرة أو نازفة أو غير متناظرة لازم يشوفها طبيب جلد. الصورة المدعومة صورة قريبة من الجلد، ومش صورة موبايل عادية من بعيد.</p>
+    </div>
+  </section>
+
   <section class="page" id="page-board">
     <div class="card">
       <h2>لوحة الحالات</h2>
@@ -506,6 +520,130 @@ window.__DATA__ = {"busi_model.json":{"input":96,"classes":["benign","malignant"
   }
 
   MED.imaging = { predict, predictClass, fromFile };
+})();
+/* Skin lesion analysis in the browser: an ImageNet ResNet-18 feature extractor with a linear head,
+   exported to ONNX and quantised to int8 (11 MB). The model file is fetched from the repository on
+   first use; the ONNX runtime comes from a CDN. If either fails, this tab says so and the rest of the
+   app keeps working. Output is a ranked suggestion, never a diagnosis. */
+(function () {
+  const MED = (window.MED = window.MED || {});
+  const ORT_URL = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js';
+  const MODEL_URL = 'skin_model_qdq.onnx';
+  const CLASSES = [
+    { key: 'benign', ar: 'حميد', hint: 'وحمة أو تصبغ حميد (NEV/SEK)' },
+    { key: 'malignant', ar: 'مشتبه خبيث', hint: 'سرطان خلايا قاعدية أو حرشفية أو ميلانوما (BCC/SCC/MEL)' },
+    { key: 'pre-malignant', ar: 'ما قبل خبيث', hint: 'قرحة شمسية (ACK)' }
+  ];
+  let sess = null, loading = null, status = 'idle';
+
+  function loadScript(src) {
+    return new Promise((res, rej) => {
+      if (window.ort) return res();
+      const s = document.createElement('script');
+      s.src = src; s.onload = res; s.onerror = () => rej(new Error('runtime'));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function load(onNote) {
+    if (sess) return sess;
+    if (loading) return loading;
+    loading = (async () => {
+      status = 'loading';
+      onNote && onNote('جارٍ تحميل محرّك التشغيل…');
+      await loadScript(ORT_URL);
+      window.ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/';
+      onNote && onNote('جارٍ تحميل النموذج (١١ ميجابايت، مرة واحدة فقط)…');
+      sess = await window.ort.InferenceSession.create(MODEL_URL, { executionProviders: ['wasm'] });
+      status = 'ready';
+      return sess;
+    })();
+    loading.catch(() => { status = 'failed'; loading = null; });
+    return loading;
+  }
+
+  function toTensor(img) {
+    const S = 224;
+    const c = document.createElement('canvas'); c.width = S; c.height = S;
+    const g = c.getContext('2d');
+    g.drawImage(img, 0, 0, S, S);
+    const d = g.getImageData(0, 0, S, S).data;
+    const mean = [0.485, 0.456, 0.406], std = [0.229, 0.224, 0.225];
+    const out = new Float32Array(3 * S * S);
+    for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+      out[p] = (d[i] / 255 - mean[0]) / std[0];
+      out[S * S + p] = (d[i + 1] / 255 - mean[1]) / std[1];
+      out[2 * S * S + p] = (d[i + 2] / 255 - mean[2]) / std[2];
+    }
+    return new window.ort.Tensor('float32', out, [1, 3, S, S]);
+  }
+
+  function softmax(v) {
+    const m = Math.max(...v), e = v.map(x => Math.exp(x - m)), s = e.reduce((a, b) => a + b, 0);
+    return e.map(x => x / s);
+  }
+
+  async function predict(file, onNote) {
+    const s = await load(onNote);
+    const img = await new Promise((res, rej) => {
+      const i = new Image(); const u = URL.createObjectURL(file);
+      i.onload = () => { URL.revokeObjectURL(u); res(i); };
+      i.onerror = () => { URL.revokeObjectURL(u); rej(new Error('image')); };
+      i.src = u;
+    });
+    const out = await s.run({ input: toTensor(img) });
+    const logits = Array.from(out.logits.data);
+    const probs = softmax(logits);
+    return CLASSES.map((c, i) => ({ ...c, p: probs[i] })).sort((a, b) => b.p - a.p);
+  }
+
+
+  document.addEventListener('click', async (e) => {
+    if (!e.target || e.target.id !== 'skin-run') return;
+    const fileEl = document.getElementById('skin-file');
+    const statusEl = document.getElementById('skin-status');
+    const outEl = document.getElementById('skin-out');
+    const file = fileEl && fileEl.files && fileEl.files[0];
+    outEl.innerHTML = ''; outEl.hidden = true;
+    if (!file) { statusEl.textContent = 'اختر صورة أولًا.'; return; }
+    try {
+      const ranked = await predict(file, (m) => { statusEl.textContent = m; });
+      const top = ranked[0];
+      statusEl.textContent = '';
+      const wrap = document.createElement('div');
+      const head = document.createElement('h3');
+      head.textContent = 'الاحتمالات المقترحة';
+      wrap.appendChild(head);
+      const ul = document.createElement('ul');
+      ranked.forEach((c) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<b>${c.ar}</b> — ${(c.p * 100).toFixed(1)}% <span class="note">${c.hint}</span>`;
+        ul.appendChild(li);
+      });
+      wrap.appendChild(ul);
+      const advice = document.createElement('p');
+      advice.className = 'note';
+      if (top.key === 'malignant' || top.key === 'pre-malignant') {
+        advice.textContent = 'الاحتمال الأعلى يستدعي عرضًا على طبيب جلد. هذه أداة تعليمية وليست تشخيصًا، والفحص بالعين المجردة أو بالدرماتوسكوب عند الطبيب هو الفاصل.';
+      } else {
+        advice.textContent = 'الاحتمال الأعلى حميد، لكن أي تغيّر في الحجم أو اللون أو الشكل أو النزيف يستدعي عرضًا على طبيب جلد. هذه أداة تعليمية وليست تشخيصًا.';
+      }
+      wrap.appendChild(advice);
+      const lim = document.createElement('p');
+      lim.className = 'note';
+      lim.textContent = 'حدود النموذج: مدرَّب على صور درماتوسكوب من قاعدة PAD-UFES-20 (مركز واحد، البرازيل)، ودقته على الأصناف الثلاثة ٦٨.٨٪ متوازنة، ويستقبل الحالات الخبيثة بنسبة ٧١.٩٪. صورة موبايل عادية من بعيد ليست نفس نوع الصور، والنتيجة عليها أضعف.';
+      wrap.appendChild(lim);
+      outEl.appendChild(wrap); outEl.hidden = false;
+    } catch (err) {
+      statusEl.textContent = (err && err.message === 'runtime')
+        ? 'تعذّر تحميل محرّك التشغيل (غالبًا الاتصال بالإنترنت). باقي أقسام الموقع تعمل عادي.'
+        : (err && err.message === 'image')
+          ? 'تعذّرت قراءة الصورة. جرّب صورة JPG أو PNG.'
+          : 'تعذّر تحميل النموذج (١١ ميجابايت) أو تشغيله. باقي أقسام الموقع تعمل عادي.';
+    }
+  });
+
+  MED.skin = { predict, load, get status() { return status; }, CLASSES };
 })();
 /* One assessment engine: symptoms, vitals, labs and imaging feed the same score.
    Nothing here diagnoses. Every condition gets a relative score assembled from
