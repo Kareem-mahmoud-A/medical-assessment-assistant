@@ -1,0 +1,350 @@
+{
+ "language": "ar-EG",
+ "dialect": "Egyptian Arabic (Cairo)",
+ "version": "1.0",
+ "note": "Medical-domain Egyptian Arabic prompts. Read prompts are spoken exactly as written; spontaneous prompts are answered freely for 60-120 seconds.",
+ "prompts": [
+  {
+   "id": "S01",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "عندي حرارة من امبارح بالليل وجسمي بيوجعني"
+  },
+  {
+   "id": "S02",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "الكحة بتزيد بالليل ومش قادر أنام من كترها"
+  },
+  {
+   "id": "S03",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "حاسس بضيق نفس لما أطلع السلم"
+  },
+  {
+   "id": "S04",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "بطني بتوجعني من ناحية اليمين من يومين"
+  },
+  {
+   "id": "S05",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "عندي صداع شديد من الصبح ومصاحب برغبة في القيء"
+  },
+  {
+   "id": "S06",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "رجلي وارمة من عند الكعب ومنتفخة"
+  },
+  {
+   "id": "S07",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "بحس بدوخة لما أقف بسرعة"
+  },
+  {
+   "id": "S08",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "ضربات قلبي سريعة ومش منتظمة"
+  },
+  {
+   "id": "S09",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "عندي ألم في صدري بيمتد لدراعي الشمال"
+  },
+  {
+   "id": "S10",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "مش قادر أبلع والألم في زوري بيزيد"
+  },
+  {
+   "id": "S11",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "في طفح جلدي أحمر في إيديا وبيسلخ"
+  },
+  {
+   "id": "S12",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "التعرق الزيادة بتحصل معايا بالليل"
+  },
+  {
+   "id": "S13",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "عندي إسهال من تلات أيام ومفيش شهية"
+  },
+  {
+   "id": "S14",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "نقص وزني حوالي ست كيلو في شهرين بدون دايت"
+  },
+  {
+   "id": "S15",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "بحس بتنميل في صوابع رجليا"
+  },
+  {
+   "id": "S16",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "عيني اليمين بقت زغللة من أسبوع"
+  },
+  {
+   "id": "S17",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "بستخدم بخاخ الربو مرتين في اليوم"
+  },
+  {
+   "id": "S18",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "عندي سكري من عشر سنين وباخد أنسولين"
+  },
+  {
+   "id": "S19",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "أخدت بنادول مرتين ومفيش أي فايدة"
+  },
+  {
+   "id": "S20",
+   "kind": "read",
+   "domain": "symptoms",
+   "text": "الكحة معاها بلغم أخضر من أول أسبوع"
+  },
+  {
+   "id": "L01",
+   "kind": "read",
+   "domain": "vitals_labs",
+   "text": "الضغط كان مية وأربعين على تسعين"
+  },
+  {
+   "id": "L02",
+   "kind": "read",
+   "domain": "vitals_labs",
+   "text": "النبض مية وعشرة في الدقيقة"
+  },
+  {
+   "id": "L03",
+   "kind": "read",
+   "domain": "vitals_labs",
+   "text": "الحرارة ثمانية وتلاتين وخمسة"
+  },
+  {
+   "id": "L04",
+   "kind": "read",
+   "domain": "vitals_labs",
+   "text": "الأكسجين أربعة وتسعين في المية"
+  },
+  {
+   "id": "L05",
+   "kind": "read",
+   "domain": "vitals_labs",
+   "text": "السكر الصايم كان مية وعشرين"
+  },
+  {
+   "id": "L06",
+   "kind": "read",
+   "domain": "vitals_labs",
+   "text": "الهيموجلوبين تسعة ونص"
+  },
+  {
+   "id": "L07",
+   "kind": "read",
+   "domain": "vitals_labs",
+   "text": "الصفايح أربعمية وعشرة ألف"
+  },
+  {
+   "id": "L08",
+   "kind": "read",
+   "domain": "vitals_labs",
+   "text": "الكريات البيضا خمساشر ألف"
+  },
+  {
+   "id": "L09",
+   "kind": "read",
+   "domain": "vitals_labs",
+   "text": "الكرياتينين واحد فاصل واحد"
+  },
+  {
+   "id": "L10",
+   "kind": "read",
+   "domain": "vitals_labs",
+   "text": "إنزيمات الكبد عالية تلات أضعاف الطبيعي"
+  },
+  {
+   "id": "L11",
+   "kind": "read",
+   "domain": "vitals_labs",
+   "text": "البروتين التفاعلي مية وعشرين"
+  },
+  {
+   "id": "L12",
+   "kind": "read",
+   "domain": "vitals_labs",
+   "text": "الدهون الثلاثية مية وتسعين"
+  },
+  {
+   "id": "L13",
+   "kind": "read",
+   "domain": "vitals_labs",
+   "text": "فيتامين د خمسة عشر"
+  },
+  {
+   "id": "L14",
+   "kind": "read",
+   "domain": "vitals_labs",
+   "text": "الغدة الدرقية TSH ستة فاصل خمسة"
+  },
+  {
+   "id": "L15",
+   "kind": "read",
+   "domain": "vitals_labs",
+   "text": "تحليل البول فيه بروتين وصديد"
+  },
+  {
+   "id": "L16",
+   "kind": "read",
+   "domain": "vitals_labs",
+   "text": "صورة الدم بتقول فقر دم وحديد قليل"
+  },
+  {
+   "id": "L17",
+   "kind": "read",
+   "domain": "vitals_labs",
+   "text": "الأشعة المقطعية على المخ مطلوبة"
+  },
+  {
+   "id": "L18",
+   "kind": "read",
+   "domain": "vitals_labs",
+   "text": "أشعة الصدر فيها التهاب رئوي في الفص السفلي"
+  },
+  {
+   "id": "A01",
+   "kind": "read",
+   "domain": "app_commands",
+   "text": "افتح قسم التحاليل واقرأ التقرير من الصورة"
+  },
+  {
+   "id": "A02",
+   "kind": "read",
+   "domain": "app_commands",
+   "text": "احسب التقييم الشامل ووريني درجة الاستعجال"
+  },
+  {
+   "id": "A03",
+   "kind": "read",
+   "domain": "app_commands",
+   "text": "إيه الاحتمالات المقترحة عند الحالة دي"
+  },
+  {
+   "id": "A04",
+   "kind": "read",
+   "domain": "app_commands",
+   "text": "أضف التحاليل دي للتقييم الشامل"
+  },
+  {
+   "id": "A05",
+   "kind": "read",
+   "domain": "app_commands",
+   "text": "وريني لوحة الحالات مرتبة بالخطورة"
+  },
+  {
+   "id": "A06",
+   "kind": "read",
+   "domain": "app_commands",
+   "text": "قراءة الصورة مش واضحة خالص"
+  },
+  {
+   "id": "A07",
+   "kind": "read",
+   "domain": "app_commands",
+   "text": "امسح النموذج وابدأ من الأول"
+  },
+  {
+   "id": "A08",
+   "kind": "read",
+   "domain": "app_commands",
+   "text": "اكتب التقرير بالعربي من فضلك"
+  },
+  {
+   "id": "A09",
+   "kind": "read",
+   "domain": "app_commands",
+   "text": "قول لي إيه اللي ناقص من البيانات"
+  },
+  {
+   "id": "A10",
+   "kind": "read",
+   "domain": "app_commands",
+   "text": "الأرقام دي درجات ترجيح مش احتمالات إصابة"
+  },
+  {
+   "id": "A11",
+   "kind": "read",
+   "domain": "app_commands",
+   "text": "الحالة محتاجة طوارئ ولا كفاية عيادة"
+  },
+  {
+   "id": "A12",
+   "kind": "read",
+   "domain": "app_commands",
+   "text": "اشرح لي معنى إنزيمات الكبد العالية"
+  },
+  {
+   "id": "A13",
+   "kind": "read",
+   "domain": "app_commands",
+   "text": "إيه الفرق بين الأنيميا بنقص الحديد والأنيميا المزمنة"
+  },
+  {
+   "id": "A14",
+   "kind": "read",
+   "domain": "app_commands",
+   "text": "اعمل لي تقرير مختصر أقدر أبعتة للدكتور"
+  },
+  {
+   "id": "P01",
+   "kind": "spontaneous",
+   "domain": "free_speech",
+   "text": "اتكلم دقيقتين عن آخر مرة حسيت فيها بتعب جسمك"
+  },
+  {
+   "id": "P02",
+   "kind": "spontaneous",
+   "domain": "free_speech",
+   "text": "وصف الأعراض اللي عندك كأنك بتشرحها لدكتور في العيادة"
+  },
+  {
+   "id": "P03",
+   "kind": "spontaneous",
+   "domain": "free_speech",
+   "text": "اقرأ تحليل من ورقة قدامك بصوتك العادي"
+  },
+  {
+   "id": "P04",
+   "kind": "spontaneous",
+   "domain": "free_speech",
+   "text": "اتكلم عن الأدوية اللي بتاخدها ومواعيدها"
+  },
+  {
+   "id": "P05",
+   "kind": "spontaneous",
+   "domain": "free_speech",
+   "text": "اشرح لدكتور تليفون إيه اللي مضايقك بالظبط"
+  }
+ ]
+}
