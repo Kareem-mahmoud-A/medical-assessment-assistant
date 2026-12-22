@@ -148,7 +148,8 @@ input.from-photo{border-color:#b8860b;box-shadow:0 0 0 2px rgba(184,134,11,.25)}
         <span class="note" id="ask-status"></span>
       </div>
       <div id="ask-box" hidden></div>
-      <div class="qsearch"><input id="qsearch" type="search" placeholder="ابحث في الأعراض… مثال: كحة، حرارة، ألم صدر"></div>
+      <div class="qsearch"><input id="qsearch" type="search" placeholder="ابحث في الأعراض… مثال: كحة، حرارة، ألم صدر"><button class="ghost" id="voice-in" type="button" title="اكتب أعراضك بالكلام">🎤 اتكلم</button></div>
+      <p class="note" id="voice-status"></p>
       <div id="qgroups"></div>
       <p class="note" id="qcount">لم يتم اختيار أعراض.</p>
     </div>
@@ -1301,6 +1302,62 @@ window.__DATA__ = {"busi_model.json":{"input":96,"classes":["benign","malignant"
     MED.renderLabCard = renderLabCard;
     MED.renderResults = renderResults;
 
+
+    // ---------- voice (browser speech, honest about who listens) ----------
+    (function () {
+      const btn = document.getElementById("voice-in");
+      const qs = document.getElementById("qsearch");
+      const st = document.getElementById("voice-status");
+      if (!btn || !qs || !st) return;
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        btn.disabled = true;
+        btn.textContent = "🎤 غير مدعوم";
+        st.textContent = "المتصفح ده مش بيدعم تحويل الكلام لنص. اكتب الأعراض عادي، وكل باقي الأقسام شغالة.";
+        return;
+      }
+      let rec = null, listening = false;
+      btn.addEventListener("click", () => {
+        if (listening) { try { rec.stop(); } catch (e) {} return; }
+        rec = new SR();
+        rec.lang = "ar-EG"; rec.interimResults = true; rec.continuous = false;
+        rec.onstart = () => { listening = true; btn.textContent = "⏹ وقف"; st.textContent = "بسمع… اتكلم بصوتك العادي."; };
+        rec.onresult = (e) => {
+          let txt = "";
+          for (let i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript;
+          qs.value = txt;
+          qs.dispatchEvent(new Event("input", { bubbles: true }));
+        };
+        rec.onerror = (e) => {
+          listening = false; btn.textContent = "🎤 اتكلم";
+          st.textContent = e.error === "not-allowed"
+            ? "لازم تسمح للمتصفح باستخدام الميكروفون."
+            : "تعذّر السمع — جرّب تاني أو اكتب عادي.";
+        };
+        rec.onend = () => {
+          listening = false; btn.textContent = "🎤 اتكلم";
+          if (qs.value.trim()) st.textContent = "خلصت السمع. راجع النص، وبعدين علّم الأعراض اللي ظهرت. الصوت بيتحوّل لنص عن طريق خدمة المتصفح، مش موديلنا.";
+        };
+        try { rec.start(); } catch (e) { st.textContent = "تعذّر بدء السمع."; }
+      });
+    })();
+
+    function speakReport(res, input) {
+      if (!window.speechSynthesis) { alert("المتصفح مش بيدعم قراءة النص بصوت."); return; }
+      const u = res.urgency;
+      const top = res.ranked.slice(0, 3).map((r) => `${(C[r.condition] || {}).ar || r.condition}`).join("، ");
+      const text = `درجة الاستعجال: ${u.label}. ` +
+        (u.reasons && u.reasons.length ? u.reasons.slice(0, 2).join(". ") + ". " : "") +
+        `الاحتمالات المقترحة بالترتيب: ${top}. ` +
+        "دي احتمالات نسبية مش تشخيص، والأداة تعليمية، لازم تراجع طبيب.";
+      window.speechSynthesis.cancel();
+      const u2 = new SpeechSynthesisUtterance(text);
+      u2.lang = "ar-EG"; u2.rate = 0.95;
+      const v = (window.speechSynthesis.getVoices() || []).find((x) => (x.lang || "").toLowerCase().startsWith("ar"));
+      if (v) u2.voice = v;
+      window.speechSynthesis.speak(u2);
+    }
+
     function renderResults(res, input) {
       const out = $("#results"); out.innerHTML = "";
       const u = res.urgency;
@@ -1310,6 +1367,12 @@ window.__DATA__ = {"busi_model.json":{"input":96,"classes":["benign","malignant"
       box.appendChild(why);
       box.appendChild(el("p", "note", `NEWS2 = ${u.news2.score} · qSOFA = ${u.qsofa}`));
       out.appendChild(box);
+      const sp = el("div", "rowline noprint");
+      const spb = el("button", "ghost", "🔊 اسمع التقرير");
+      spb.addEventListener("click", () => speakReport(res, input));
+      sp.appendChild(spb);
+      sp.appendChild(el("span", "note", "الصوت من المتصفح، وممكن يكون غير متاح على بعض المتصفحات."));
+      out.appendChild(sp);
 
       const nothing = !input.symptoms.length && !Object.keys(input.labs).length && !input.imaging &&
         !["temp", "hr", "rr", "sbp", "spo2"].some((k) => input.vitals[k] !== "");
