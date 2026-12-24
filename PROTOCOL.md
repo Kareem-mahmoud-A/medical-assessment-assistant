@@ -41,7 +41,7 @@ they repeat the whole sentence; the earlier take is discarded, not trimmed.
   it is reproducible.
 
 ## 5. Consent and personal data
-Every speaker reads and signs `CONSENT_ar.md` before recording, and the recorder page will not start
+Every speaker reads and signs `CONSENT.md` before recording, and the recorder page will not start
 until the speaker ticks three boxes: 18 or older, consent read and agreed, and "I will not say a real
 person's name or a real patient's details". Adults only - the project records no minors.
 A recording is not permission to publish: the author reviews the takes before any release, and a speaker

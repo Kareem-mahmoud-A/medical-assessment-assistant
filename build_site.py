@@ -18,22 +18,22 @@ m_img = json.load(open(A + '/metrics_imaging.json'))
 m_lab = json.load(open(A + '/metrics_labs.json'))
 
 LAB_CONDITIONS = [
-    {"id": "diabetes", "ar": "مرض السكري", "en": "Diabetes mellitus", "icd10": "E11", "urgency": "routine"},
-    {"id": "diabetic_ketoacidosis", "ar": "الحماض الكيتوني السكري", "en": "Diabetic ketoacidosis", "icd10": "E10.1", "urgency": "emergency"},
-    {"id": "hypoglycemia", "ar": "نقص سكر الدم", "en": "Hypoglycaemia", "icd10": "E16.2", "urgency": "emergency"},
-    {"id": "ckd", "ar": "مرض كلوي مزمن", "en": "Chronic kidney disease", "icd10": "N18", "urgency": "urgent"},
-    {"id": "aki", "ar": "إصابة كلوية حادة", "en": "Acute kidney injury", "icd10": "N17", "urgency": "urgent"},
-    {"id": "iron_deficiency_anemia", "ar": "أنيميا نقص الحديد", "en": "Iron deficiency anaemia", "icd10": "D50", "urgency": "routine"},
-    {"id": "b12_deficiency", "ar": "نقص فيتامين ب12", "en": "Vitamin B12 deficiency", "icd10": "E53.8", "urgency": "routine"},
-    {"id": "hypothyroid", "ar": "قصور الغدة الدرقية", "en": "Hypothyroidism", "icd10": "E03.9", "urgency": "routine"},
-    {"id": "hyperthyroid", "ar": "فرط نشاط الغدة الدرقية", "en": "Hyperthyroidism", "icd10": "E05.9", "urgency": "routine"},
-    {"id": "dyslipidemia", "ar": "اضطراب دهون الدم", "en": "Dyslipidaemia", "icd10": "E78.5", "urgency": "routine"},
-    {"id": "uti", "ar": "التهاب مسالك بولية", "en": "Urinary tract infection", "icd10": "N39.0", "urgency": "urgent"},
-    {"id": "sepsis", "ar": "إنتان (تعفن دم)", "en": "Sepsis", "icd10": "A41", "urgency": "emergency"},
-    {"id": "liver_injury", "ar": "إصابة كبدية", "en": "Hepatic injury", "icd10": "K76.9", "urgency": "urgent"},
-    {"id": "cholestasis", "ar": "ركود أو انسداد مراري", "en": "Cholestasis", "icd10": "K83.1", "urgency": "urgent"},
-    {"id": "hyperkalemia", "ar": "فرط بوتاسيوم الدم", "en": "Hyperkalaemia", "icd10": "E87.5", "urgency": "emergency"},
-    {"id": "hyponatremia", "ar": "نقص صوديوم الدم", "en": "Hyponatraemia", "icd10": "E87.1", "urgency": "urgent"},
+    {"id": "diabetes", "en": "Diabetes mellitus", "icd10": "E11", "urgency": "routine"},
+    {"id": "diabetic_ketoacidosis", "en": "Diabetic ketoacidosis", "icd10": "E10.1", "urgency": "emergency"},
+    {"id": "hypoglycemia", "en": "Hypoglycaemia", "icd10": "E16.2", "urgency": "emergency"},
+    {"id": "ckd", "en": "Chronic kidney disease", "icd10": "N18", "urgency": "urgent"},
+    {"id": "aki", "en": "Acute kidney injury", "icd10": "N17", "urgency": "urgent"},
+    {"id": "iron_deficiency_anemia", "en": "Iron deficiency anaemia", "icd10": "D50", "urgency": "routine"},
+    {"id": "b12_deficiency", "en": "Vitamin B12 deficiency", "icd10": "E53.8", "urgency": "routine"},
+    {"id": "hypothyroid", "en": "Hypothyroidism", "icd10": "E03.9", "urgency": "routine"},
+    {"id": "hyperthyroid", "en": "Hyperthyroidism", "icd10": "E05.9", "urgency": "routine"},
+    {"id": "dyslipidemia", "en": "Dyslipidaemia", "icd10": "E78.5", "urgency": "routine"},
+    {"id": "uti", "en": "Urinary tract infection", "icd10": "N39.0", "urgency": "urgent"},
+    {"id": "sepsis", "en": "Sepsis", "icd10": "A41", "urgency": "emergency"},
+    {"id": "liver_injury", "en": "Hepatic injury", "icd10": "K76.9", "urgency": "urgent"},
+    {"id": "cholestasis", "en": "Cholestasis", "icd10": "K83.1", "urgency": "urgent"},
+    {"id": "hyperkalemia", "en": "Hyperkalaemia", "icd10": "E87.5", "urgency": "emergency"},
+    {"id": "hyponatremia", "en": "Hyponatraemia", "icd10": "E87.1", "urgency": "urgent"},
 ]
 
 conditions = []

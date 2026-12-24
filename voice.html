@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تسجيل كوربس الكلام الطبي المصري</title>
+<title>EG-MED-SPEECH — recording page</title>
 <style>
 :root{--bg:#0e1420;--card:#17202e;--ink:#e8eef7;--dim:#93a3b8;--acc:#3b82f6;--ok:#22c55e;--warn:#f59e0b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Tahoma,sans-serif}
@@ -25,29 +25,29 @@ li b{font-weight:600}li span{color:var(--dim)}
 .tag.ok{background:#12341f;color:#7ee2a0}.tag.miss{background:#3a2a10;color:#f5c97a}
 .note{font-size:13px;color:var(--dim)}
 </style><script src="prompts.js"></script></head><body><div class="wrap">
-<h1>كوربس الكلام الطبي المصري — صفحة التسجيل</h1>
-<p class="sub">التسجيل بيتم جوه المتصفح، والصوت بيتحفظ على جهازك بس. مفيش رفع لأي سيرفر. الترخيص CC BY 4.0 مع ذكر المصدر، والإقرار لازم يتقرأ ويُوافق عليه قبل التسجيل.</p>
+<h1>Egyptian medical speech corpus — recording page</h1>
+<p class="sub">Recording happens in the browser and the audio is saved on your device only. Nothing is uploaded to a server. The corpus is released under CC BY 4.0 with attribution, and the consent form must be read and accepted before recording.</p>
 
 <div class="card" id="setup">
   <div class="row">
-    <div><label>رقم المتحدث</label><input id="spk" value="S01"></div>
-    <div><label>النوع</label><select id="sex"><option>ذكر</option><option>أنثى</option></select></div>
-    <div><label>الفئة العمرية</label><select id="age"><option>18-24</option><option>25-34</option><option>35-44</option><option>45-60</option></select></div>
+    <div><label>Speaker number</label><input id="spk" value="S01"></div>
+    <div><label>Sex</label><select id="sex"><option>Male</option><option>Female</option></select></div>
+    <div><label>Age group</label><select id="age"><option>18-24</option><option>25-34</option><option>35-44</option><option>45-60</option></select></div>
   </div>
   <div class="row" style="margin-top:10px">
-    <div><label>المحافظة</label><input id="region" value="القاهرة"></div>
-    <div><label>الميكروفون</label><select id="mic"></select></div>
-    <div><label>الغرفة</label><input id="room" placeholder="مثال: أوضة هادية، الموبايل على الترابيزة"></div>
+    <div><label>Governorate</label><input id="region" value="Cairo"></div>
+    <div><label>Microphone</label><select id="mic"></select></div>
+    <div><label>Room</label><input id="room" placeholder="for example: quiet room, phone on the table"></div>
   </div>
   <div class="card" style="background:#0b1220;border-color:#2b3a52;margin:12px 0">
-    <p class="note" style="margin:0 0 8px">قبل التسجيل، لازم تتأكد من التلات حاجات دي:</p>
-    <p class="note" style="margin:6px 0"><input type="checkbox" id="adult" style="width:auto"> سنّي ١٨ سنة أو أكثر.</p>
-    <p class="note" style="margin:6px 0"><input type="checkbox" id="consent" style="width:auto"> قريت الإقرار (CONSENT_ar.md) وموافق على تسجيل صوتي وعلى نشر التسجيلات بترخيص CC BY 4.0 مع ذكر المصدر.</p>
-    <p class="note" style="margin:6px 0"><input type="checkbox" id="nosensitive" style="width:auto"> مش هقول اسم حد حقيقي، ولا تفاصيل عن مرض شخص معروف، ولا بيانات تواصل.</p>
+    <p class="note" style="margin:0 0 8px">Before you start, confirm these three things:</p>
+    <p class="note" style="margin:6px 0"><input type="checkbox" id="adult" style="width:auto"> I am 18 or older.</p>
+    <p class="note" style="margin:6px 0"><input type="checkbox" id="consent" style="width:auto"> I have read the consent form (CONSENT.md) and I agree to be recorded and to the recordings being published under CC BY 4.0 with attribution.</p>
+    <p class="note" style="margin:6px 0"><input type="checkbox" id="nosensitive" style="width:auto"> I will not say any real person's name, any detail about a known person's illness, or any contact details.</p>
   </div>
-  <button id="start" disabled>ابدأ الجلسة</button>
-  <p class="note" style="margin-top:10px">الانسحاب: لو غيّرت رأيك قبل النشر، ابعت للباحث على البريد المسجّل في CONSENT_ar.md وهنمسح تسجيلاتك كلها. بعد النشر مش ممكن سحب النسخ اللي عند الآخرين، وده مكتوب في الإقرار.
-  رقم المتحدث (S01…) مجرد مفتاح لتنظيم الملفات — مش إخفاء لهوية الصوت. الصوت بيفضل صوتك، وأي حد يسمعه يقدر يعرفه، فمتسجّلش لو مش مرتاح لكده.</p>
+  <button id="start" disabled>Start the session</button>
+  <p class="note" style="margin-top:10px">Withdrawal: if you change your mind before publication, write to the research address in CONSENT.md and every one of your recordings will be deleted. After publication the copies other people hold cannot be recalled, and the consent form says so.
+  The speaker number (S01…) is only a key for organising files, not a way of hiding who is speaking. The voice is still yours and anyone who knows you may recognise it, so do not record if that is not comfortable.</p>
 </div>
 
 <div class="card" id="studio" hidden>
@@ -56,18 +56,18 @@ li b{font-weight:600}li span{color:var(--dim)}
   <div class="bar"><i id="prog"></i></div>
   <canvas id="wave"></canvas>
   <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
-    <button id="rec">● سجّل</button>
-    <button id="stop" class="ghost" disabled>■ وقف</button>
-    <button id="play" class="ghost" disabled>▶ اسمع</button>
-    <button id="next" class="ghost">التالي ←</button>
-    <button id="prev" class="ghost">→ السابق</button>
-    <button id="done" class="ghost">خلصت — نزّل الملفات</button>
+    <button id="rec">● Record</button>
+    <button id="stop" class="ghost" disabled>■ Stop</button>
+    <button id="play" class="ghost" disabled>▶ Listen</button>
+    <button id="next" class="ghost">Next →</button>
+    <button id="prev" class="ghost">← Previous</button>
+    <button id="done" class="ghost">Done — download the files</button>
   </div>
   <ul id="list"></ul>
 </div>
 
 <div class="card">
-  <p class="note" style="margin:0">ملاحظات التسجيل: اتكلم بصوتك العادي، من غير تمثيل. لو غلطت في جملة، سجّلها تاني كاملة. الميكروفون على بعد ٢٠ سم، والموبايل على الترابيزة. التسجيل بيحفظ 16 كيلو هرتز أحادي زي ما البروتوكول بيطلب.</p>
+  <p class="note" style="margin:0">Recording notes: speak in your normal voice, no acting. If you misread a sentence, record it again in full. Keep the microphone about 20 cm away and the phone on the table. Recordings are saved as 16 kHz mono, as the protocol requires.</p>
 </div>
 </div>
 <script>
@@ -83,15 +83,15 @@ async function initMics(){
     s.getTracks().forEach(t=>t.stop());
     const devs = await navigator.mediaDevices.enumerateDevices();
     $('mic').innerHTML = devs.filter(d=>d.kind==='audioinput')
-      .map((d,i)=>`<option value="${d.deviceId}">${d.label||'ميكروفون '+(i+1)}</option>`).join('');
-  }catch(e){ $('mic').innerHTML = '<option>مفيش إذن للميكروفون</option>'; }
+      .map((d,i)=>`<option value="${d.deviceId}">${d.label||'Microphone '+(i+1)}</option>`).join('');
+  }catch(e){ $('mic').innerHTML = '<option>No permission for the microphone</option>'; }
 }
 initMics();
 
 function render(){
   const p = PROMPTS[idx]; if(!p) return;
   $('pos').textContent = `${idx+1} / ${PROMPTS.length}`;
-  $('dom').textContent = ({symptoms:'أعراض',vitals_labs:'علامات حيوية وتحاليل',app_commands:'أوامر التطبيق',free_speech:'كلام حر'})[p.domain]||p.domain;
+  $('dom').textContent = ({symptoms:'Symptoms',vitals_labs:'Vital signs and labs',app_commands:'App commands',free_speech:'Free speech'})[p.domain]||p.domain;
   $('prompt').textContent = p.text;
   $('prog').style.width = (Object.keys(takes).length/PROMPTS.length*100).toFixed(1)+'%';
   $('play').disabled = !takes[key(p)];
@@ -101,7 +101,7 @@ function drawList(){
   const items = PROMPTS.map(p=>{
     const t = takes[key(p)];
     return `<li><span><b>${p.id}</b> ${p.text.slice(0,52)}${p.text.length>52?'…':''}</span>
-      <span class="tag ${t?'ok':'miss'}">${t?t.dur.toFixed(1)+'ث':'—'}</span></li>`;
+      <span class="tag ${t?'ok':'miss'}">${t?t.dur.toFixed(1)+'s':'—'}</span></li>`;
   }).join('');
   $('list').innerHTML = items;
 }
@@ -137,19 +137,19 @@ function refreshGate(){
 ['adult','consent','nosensitive'].forEach(id => { const el=document.getElementById(id); if(el) el.addEventListener('change', refreshGate); });
 
 $('start').onclick = async ()=>{
-  if(!$('adult').checked){ alert('التسجيل للمتحدثين ١٨ سنة أو أكثر بس.'); return; }
-  if(!$('consent').checked){ alert('لازم توافق على الإقرار الأول.'); return; }
-  if(!$('nosensitive').checked){ alert('لازم تأكد إنك مش هتذكر اسم حد حقيقي أو تفاصيل عن مريض معروف.'); return; }
-  if(!PROMPTS.length){ alert('قائمة الجُمل مش محمّلة.'); return; }
+  if(!$('adult').checked){ alert('Recording is for speakers aged 18 or over only.'); return; }
+  if(!$('consent').checked){ alert('Accept the consent form first.'); return; }
+  if(!$('nosensitive').checked){ alert('Confirm that you will not say a real person\'s name or details about a known patient.'); return; }
+  if(!PROMPTS.length){ alert('The sentence list did not load.'); return; }
   try {
     ctx = new (window.AudioContext||window.webkitAudioContext)({sampleRate:16000});
     const devId = $('mic').value;
     stream = await navigator.mediaDevices.getUserMedia({audio: devId?{deviceId:{exact:devId}}:true});
   } catch (err) {
-    alert('مش قادر أوصل للميكروفون. لازم تسمح للمتصفح باستخدام الميكروفون، وتفتح الصفحة على https أو من الملف مباشرة. جرّب تاني بعد ما تسمح.');
+    alert('Cannot reach the microphone. Allow the browser to use it, and open this page over https or from the file directly. Try again once you have allowed it.');
     return;
   }
-  if (!stream) { alert('مفيش ميكروفون متاح.'); return; }
+  if (!stream) { alert('No microphone is available.'); return; }
   srcNode = ctx.createMediaStreamSource(stream);
   analyser = ctx.createAnalyser(); analyser.fftSize = 1024; srcNode.connect(analyser);
   $('setup').hidden = true; $('studio').hidden = false;
@@ -167,7 +167,7 @@ $('stop').onclick = ()=>{
   recording = false;
   if(window._proc){ srcNode.disconnect(window._proc); window._proc.disconnect(); window._proc = null; }
   const f32 = merge(buf);
-  if(f32.length < ctx.sampleRate*0.3){ alert('التسجيل قصير جدًا، سجّل تاني.'); $('rec').disabled=false; $('stop').disabled=true; return; }
+  if(f32.length < ctx.sampleRate*0.3){ alert('That recording is too short. Record it again.'); $('rec').disabled=false; $('stop').disabled=true; return; }
   const p = PROMPTS[idx], blob = wavBlob(f32, ctx.sampleRate);
   takes[key(p)] = {blob, text:p.text, kind:p.kind, domain:p.domain, dur:f32.length/ctx.sampleRate};
   $('rec').disabled = false; $('stop').disabled = true; $('play').disabled = false;
@@ -229,7 +229,7 @@ async function downloadAll(){
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = `egmed-${spk}.zip`; a.click();
   const missing = PROMPTS.length - Object.keys(takes).length;
-  alert(`تم تجهيز ${Object.keys(takes).length} تسجيل${missing?` (ناقص ${missing})`:''}. الملف نزل على جهازك.`);
+  alert(`${Object.keys(takes).length} recordings prepared${missing?` (${missing} missing)`:''}. The file has been downloaded to your device.`);
 }
 </script>
 </body></html>
