@@ -1245,10 +1245,19 @@ window.__DATA__ = {"busi_model.json":{"input":96,"classes":["benign","malignant"
     return 0.5 * tv;
   }
 
+  // The way a history opens, and part of what the tool teaches: fever, cough,
+  // breathlessness, chest pain. Everything after these is chosen by effect.
+  const CARDINAL = ["E_91", "E_201", "E_66", "E_14"];
+
   function bestQuestion() {
     const base = probsFor([...S.symptoms]);
     const top = topOf(base);
     const asked = (q) => S.symptoms.has(q.code) || S.answeredNo.has(q.code);
+    for (const code of CARDINAL) {
+      if (asked({ code })) continue;
+      const q = questions.find((x) => x.code === code);
+      if (q) return { q, gain: 1, top, cardinal: true };
+    }
     // questions a person expects in any consultation, minus family history and
     // "have you ever had" phrasing, which ask about the past rather than now
     const pool = questions.filter((q) => {
