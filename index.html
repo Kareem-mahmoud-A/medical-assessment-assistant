@@ -191,7 +191,10 @@ th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;
   .rail button{flex:0 0 auto}
   .fields,.panelgrid{grid-template-columns:1fr}
   .ask .answers .btn{flex:1 1 auto}
-  .stepnav{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(250,247,242,0),var(--bg) 35%);padding:12px 0 6px}
+  .stepnav{position:static;background:none;padding:14px 0 0}
+  #wizard{padding-bottom:24px}
+  #result{padding-bottom:24px}
+  .rail{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0}
 }
 @media print{
   body{background:#fff;color:#111}
@@ -1232,23 +1235,44 @@ window.__DATA__ = {"busi_model.json":{"input":96,"classes":["benign","malignant"
     /vomit|nausea/i, /diarrh/i, /rash/i, /fatigue|tired/i, /dizzy|dizziness/i,
   ];
 
+  // How much would a yes to this question move the picture? Half the distance
+  // between the current distribution and the one with the symptom added, because
+  // a no leaves the picture where it is.
+  function effectOf(code, base) {
+    const yes = probsFor([...S.symptoms, code]);
+    let tv = 0;
+    for (const k of Object.keys(base)) tv += Math.abs((yes[k] || 0) - (base[k] || 0));
+    return 0.5 * tv;
+  }
+
   function bestQuestion() {
     const base = probsFor([...S.symptoms]);
-    const h0 = entropyOf(base);
-    // first the common ones a person would be asked in any consultation
-    for (const re of SEED) {
-      const q = questions.find((x) => re.test(x.en || "") && !S.symptoms.has(x.code) && !S.answeredNo.has(x.code));
-      if (q) return { q, gain: 1, top: topOf(base), seeded: true };
+    const top = topOf(base);
+    const asked = (q) => S.symptoms.has(q.code) || S.answeredNo.has(q.code);
+    // questions a person expects in any consultation, minus family history and
+    // "have you ever had" phrasing, which ask about the past rather than now
+    const pool = questions.filter((q) => {
+      const en = q.en || "";
+      if (asked(q)) return false;
+      if (/family|relative|ever had|in the past|previous/i.test(en)) return false;
+      return SEED.some((re) => re.test(en));
+    });
+    let best = null, bestEffect = 0;
+    for (const q of pool) {
+      const e = effectOf(q.code, base);
+      if (e > bestEffect) { bestEffect = e; best = q; }
     }
-    if (!S.allowMore) return { q: null, gain: 0, top: topOf(base) };
-    let best = null, gain = 0;
+    if (best && bestEffect >= 0.02) return { q: best, gain: bestEffect, top, seeded: true };
+    if (!S.allowMore) return { q: null, gain: bestEffect, top };
+    const h0 = entropyOf(base);
+    let b2 = null, g2 = 0;
     for (const q of questions) {
-      if (S.symptoms.has(q.code) || S.answeredNo.has(q.code)) continue;
+      if (asked(q)) continue;
       const yes = probsFor([...S.symptoms, q.code]);
       const g = h0 - 0.5 * (entropyOf(yes) + h0);
-      if (g > gain) { gain = g; best = q; }
+      if (g > g2) { g2 = g; b2 = q; }
     }
-    return { q: best, gain, top: topOf(base) };
+    return { q: b2, gain: g2, top };
   }
 
   function stepSymptoms() {
@@ -1260,7 +1284,7 @@ window.__DATA__ = {"busi_model.json":{"input":96,"classes":["benign","malignant"
     function drawAsk() {
       host.innerHTML = "";
       const { q, gain, top } = bestQuestion();
-      if (S.symptoms.size > 0 && S.asked >= 5 && (top > 0.9 || S.asked >= 14 || !q || gain < 0.02)) {
+      if (S.symptoms.size > 0 && (S.asked >= 12 || (S.asked >= 3 && (!q || gain < 0.02)) || (S.asked >= 5 && top > 0.92))) {
         const done = el("div", "card");
         done.appendChild(el("p", "qtext", "That is enough to see a picture."));
         done.appendChild(el("p", "note", `The symptoms so far point to ${esc(MED.engine.condEn(rankedOf(probsFor([...S.symptoms]), 1)[0][0]))} first, at ${pct(top)}. Add more from the list below, or carry on to the labs and images.`));
